@@ -1,0 +1,182 @@
+<section class="wellness" layout="column" flex layout-padding>
+  <md-card class="md-whiteframe-2dp">
+    <md-toolbar class="md-hue-1">
+      <div class="md-toolbar-tools">
+        <h2 class="md-flex">Emotional Companion Studio</h2>
+        <span class="mute">Context-aware journaling, RAG memory &amp; integrations</span>
+      </div>
+    </md-toolbar>
+    <md-card-content>
+      <form name="journalForm" ng-submit="submitEntry(journalForm)" novalidate layout="column" layout-gt-sm="row" layout-padding>
+        <div flex="30" layout="column" class="mood-column">
+          <h3 class="section-title">How are we arriving?</h3>
+          <div class="mood-grid" layout="row" layout-wrap>
+            <md-button
+              ng-repeat="mood in moodPalette"
+              class="md-raised mood-chip"
+              ng-class="{'md-primary': isSelectedMood(mood.key), 'md-accent': mood.color === 'md-warn'}"
+              ng-click="selectMood(mood.key)">
+              <span class="mood-icon">{{mood.icon}}</span>
+              <span>{{mood.label}}</span>
+              <span class="mood-count" ng-if="getMoodCount(mood.key)">({{getMoodCount(mood.key)}})</span>
+            </md-button>
+          </div>
+        </div>
+        <div flex layout="column" class="journal-column">
+          <md-input-container class="md-block">
+            <label>Title this reflection</label>
+            <input ng-model="form.title" maxlength="80">
+          </md-input-container>
+          <md-input-container class="md-block">
+            <label>Story, sensations, sparks…</label>
+            <textarea ng-model="form.body" columns="1" md-maxlength="1024" rows="5" required></textarea>
+          </md-input-container>
+          <md-input-container class="md-block">
+            <label>Tags (comma separated)</label>
+            <input ng-model="form.tags" placeholder="mindfulness, gratitude, ideas">
+          </md-input-container>
+          <div layout="row" layout-align="end center">
+            <md-button type="submit" class="md-raised md-primary">Anchor reflection</md-button>
+          </div>
+        </div>
+      </form>
+    </md-card-content>
+  </md-card>
+
+  <div layout-gt-sm="row" layout-wrap layout-align="start stretch" class="insights-grid">
+    <md-card flex="45" flex-gt-md="30" class="md-whiteframe-1dp">
+      <md-card-title>
+        <md-card-title-text>
+          <span class="md-headline">Mood Insights</span>
+          <span class="md-subhead">Total entries: {{state.insights.totalEntries || 0}}</span>
+        </md-card-title-text>
+      </md-card-title>
+      <md-card-content>
+        <ul class="mood-stats">
+          <li ng-repeat="mood in moodPalette" ng-if="getMoodCount(mood.key)">
+            <span class="mood-icon">{{mood.icon}}</span>
+            {{mood.label}} — {{getMoodCount(mood.key)}}
+          </li>
+        </ul>
+        <p ng-if="!(state.insights.counts && Object.keys(state.insights.counts).length)">
+          We have not captured emotional data yet. Let’s start journaling.
+        </p>
+      </md-card-content>
+    </md-card>
+
+    <md-card flex="45" flex-gt-md="30" class="md-whiteframe-1dp">
+      <md-card-title>
+        <md-card-title-text>
+          <span class="md-headline">Integration heartbeat</span>
+          <span class="md-subhead">Gmail · Notion · Calendar</span>
+        </md-card-title-text>
+      </md-card-title>
+      <md-card-content layout="column" class="integration-summary">
+        <div ng-if="state.integrations.gmail">
+          <h4>Gmail</h4>
+          <p ng-repeat="event in state.integrations.gmail.upcomingEvents">
+            <strong>{{event.title}}</strong><br>
+            <span class="mute">{{event.when | date:'medium'}} · {{event.energy}}</span>
+          </p>
+        </div>
+        <md-divider></md-divider>
+        <div ng-if="state.integrations.notion">
+          <h4>Notion Spaces</h4>
+          <p ng-repeat="space in state.integrations.notion.spaces">
+            <strong>{{space.name}}</strong><br>
+            <span class="mute">Last sync {{space.lastSynced | date:'medium'}}</span>
+          </p>
+        </div>
+        <md-divider></md-divider>
+        <div ng-if="state.integrations.calendar">
+          <h4>Focus Blocks</h4>
+          <p ng-repeat="block in state.integrations.calendar.blocks">
+            <strong>{{block.title}}</strong><br>
+            <span class="mute">{{block.start | date:'short'}} → {{block.end | date:'short'}} (aim: {{block.moodTarget}})</span>
+          </p>
+        </div>
+      </md-card-content>
+    </md-card>
+
+    <md-card flex="100" flex-gt-md="35" class="md-whiteframe-1dp">
+      <md-card-title>
+        <md-card-title-text>
+          <span class="md-headline">Journal timeline</span>
+          <span class="md-subhead">Graph mind view preview</span>
+        </md-card-title-text>
+      </md-card-title>
+      <md-card-content>
+        <md-list ng-if="hasEntries()">
+          <md-list-item class="journal-item" ng-repeat="entry in state.entries">
+            <div class="md-list-item-text" layout="column">
+              <h4>{{entry.title || entry.preview}}</h4>
+              <p class="mute">{{entry.createdAt | date:'medium'}} · Mood: {{entry.mood}}</p>
+              <div class="tag-row" ng-if="entry.tags.length">
+                <span class="tag-chip" ng-repeat="tag in entry.tags">#{{tag}}</span>
+              </div>
+            </div>
+          </md-list-item>
+        </md-list>
+        <div class="mute" ng-if="state.graph.nodes.length">
+          <p>Graph snapshot: {{state.graph.nodes.length}} nodes · {{state.graph.edges.length}} relationships mapped for mind view.</p>
+        </div>
+        <p ng-if="!hasEntries()" class="mute">Start journaling to populate your timeline and graph.</p>
+      </md-card-content>
+    </md-card>
+  </div>
+
+  <div layout-gt-sm="row" layout-wrap layout-align="start stretch">
+    <md-card flex="45" flex-gt-md="30" class="md-whiteframe-1dp">
+      <md-card-title>
+        <md-card-title-text>
+          <span class="md-headline">Context window (RAG)</span>
+          <span class="md-subhead">Vector-ready snapshots</span>
+        </md-card-title-text>
+      </md-card-title>
+      <md-card-content>
+        <div ng-if="state.context && state.context.recentEntries.length">
+          <h4>Recent highlights</h4>
+          <ul>
+            <li ng-repeat="entry in state.context.recentEntries">
+              <strong>{{entry.title || entry.preview}}</strong>
+              <span class="mute">· {{entry.createdAt | date:'medium'}}</span>
+            </li>
+          </ul>
+          <h4>Embedding cues</h4>
+          <ul>
+            <li ng-repeat="item in state.context.ragSummary">
+              <strong>{{item.focus || 'Untitled'}}</strong>
+              <span class="mute"> — {{item.embeddingHint}}</span>
+            </li>
+          </ul>
+        </div>
+        <p ng-if="!state.context || !state.context.recentEntries.length" class="mute">Entries feed this space for retrieval augmented conversations.</p>
+      </md-card-content>
+    </md-card>
+
+    <md-card flex="45" flex-gt-md="30" class="md-whiteframe-1dp">
+      <md-card-title>
+        <md-card-title-text>
+          <span class="md-headline">Chat companion</span>
+          <span class="md-subhead">MCP-style co-regulation</span>
+        </md-card-title-text>
+      </md-card-title>
+      <md-card-content layout="column">
+        <div class="chat-window" md-scroll-y>
+          <div class="chat-message" ng-repeat="message in state.chatHistory">
+            <span class="chat-role" ng-class="{'assistant': message.role === 'assistant'}">{{message.role}}</span>
+            <p>{{message.text}}</p>
+            <span class="mute chat-timestamp">{{message.createdAt | date:'short'}}</span>
+          </div>
+        </div>
+        <div layout="row" class="chat-input">
+          <md-input-container flex>
+            <label>Share a pulse with your companion</label>
+            <input ng-model="chatInput" ng-keypress="$event.which === 13 && sendChat()">
+          </md-input-container>
+          <md-button class="md-primary md-raised" ng-click="sendChat()">Send</md-button>
+        </div>
+      </md-card-content>
+    </md-card>
+  </div>
+</section>

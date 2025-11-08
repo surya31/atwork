@@ -158,6 +158,85 @@ p {
     top: 12px;
   }
 }
+
+/** Wellness Studio **/
+.wellness {
+  .mood-grid {
+    md-button {
+      margin: 4px;
+      min-width: 110px;
+      text-transform: none;
+    }
+  }
+
+  .mood-icon {
+    font-size: 20px;
+    margin-right: 6px;
+  }
+
+  .mood-count {
+    margin-left: 4px;
+    font-size: 12px;
+    color: $darkgray;
+  }
+
+  .journal-column {
+    padding-left: 12px;
+  }
+
+  .mood-stats {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    li {
+      padding: 4px 0;
+    }
+  }
+
+  .tag-row {
+    margin-top: 4px;
+  }
+
+  .tag-chip {
+    display: inline-block;
+    background: rgba(54, 120, 144, 0.1);
+    color: $primaryColor;
+    padding: 2px 6px;
+    border-radius: 12px;
+    font-size: 12px;
+    margin-right: 4px;
+  }
+
+  .chat-window {
+    max-height: 260px;
+    overflow-y: auto;
+    padding-right: 8px;
+  }
+
+  .chat-message {
+    margin-bottom: 12px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid $gray;
+    .chat-role {
+      text-transform: uppercase;
+      font-size: 11px;
+      color: $darkgray;
+      &.assistant {
+        color: $primaryColor;
+      }
+    }
+    p {
+      margin: 4px 0;
+    }
+    .chat-timestamp {
+      font-size: 11px;
+    }
+  }
+
+  .chat-input {
+    margin-top: 12px;
+  }
+}
 .color-bg {
   background-color: $weirdRandomColor;
   color: $white;

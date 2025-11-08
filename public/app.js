@@ -1,12 +1,13 @@
 var app = angular.module('AtWork', [
-  'atwork.system', 
-  'atwork.users', 
-  'atwork.posts', 
-  'atwork.streams', 
-  'atwork.chats', 
-  'atwork.activities', 
-  'atwork.notifications', 
-  'atwork.settings', 
+  'atwork.system',
+  'atwork.users',
+  'atwork.posts',
+  'atwork.streams',
+  'atwork.chats',
+  'atwork.activities',
+  'atwork.notifications',
+  'atwork.settings',
+  'atwork.wellness',
   'ngMaterial']);
 
 app.controller('AppCtrl', [
