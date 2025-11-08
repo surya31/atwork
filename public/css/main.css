@@ -426,3 +426,54 @@ md-dialog .md-subheader.md-default-theme {
   background: #eee;
   margin: 0;
   text-transform: uppercase; }
+
+/** Wellness Studio **/
+.wellness .mood-grid md-button {
+  margin: 4px;
+  min-width: 110px;
+  text-transform: none; }
+.wellness .mood-icon {
+  font-size: 20px;
+  margin-right: 6px; }
+.wellness .mood-count {
+  margin-left: 4px;
+  font-size: 12px;
+  color: #bbb; }
+.wellness .journal-column {
+  padding-left: 12px; }
+.wellness .mood-stats {
+  list-style: none;
+  padding: 0;
+  margin: 0; }
+  .wellness .mood-stats li {
+    padding: 4px 0; }
+.wellness .tag-row {
+  margin-top: 4px; }
+.wellness .tag-chip {
+  display: inline-block;
+  background: rgba(54, 120, 144, 0.1);
+  color: #367890;
+  padding: 2px 6px;
+  border-radius: 12px;
+  font-size: 12px;
+  margin-right: 4px; }
+.wellness .chat-window {
+  max-height: 260px;
+  overflow-y: auto;
+  padding-right: 8px; }
+.wellness .chat-message {
+  margin-bottom: 12px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid #eee; }
+  .wellness .chat-message .chat-role {
+    text-transform: uppercase;
+    font-size: 11px;
+    color: #bbb; }
+    .wellness .chat-message .chat-role.assistant {
+      color: #367890; }
+  .wellness .chat-message p {
+    margin: 4px 0; }
+  .wellness .chat-message .chat-timestamp {
+    font-size: 11px; }
+.wellness .chat-input {
+  margin-top: 12px; }

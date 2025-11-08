@@ -27,12 +27,21 @@
         </md-toolbar>
         <div class="md-padding sidebar-list" layout-padding>
             <div ng-include="'/system/public/views/search.html'"></div>
-            
+
             <!-- Load user chats -->
             <div ng-include="'/modules/chats/views/chatsList.html'"></div>
 
             <!-- Load user streams -->
             <div ng-include="'/modules/streams/views/streamsList.html'"></div>
+
+            <md-divider class="md-inset"></md-divider>
+            <div class="wellness-nav" layout="column">
+              <h3 class="mute">Companion</h3>
+              <md-button class="md-primary md-raised" href="/wellness">
+                <md-inline-list-icon class="fa fa-heartbeat"></md-inline-list-icon>
+                Emotional Studio
+              </md-button>
+            </div>
         </div>
 
       </md-sidenav>
