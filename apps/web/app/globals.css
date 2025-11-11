@@ -1,0 +1,20 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+}
+
+body {
+  @apply bg-gradient-soft min-h-screen font-sans text-slate-900 antialiased;
+}
+
+.card-soft {
+  @apply rounded-3xl bg-white/80 shadow-card backdrop-blur-md;
+}
+
+.badge-emoji {
+  @apply inline-flex items-center gap-2 rounded-full bg-white/70 px-4 py-1 text-sm font-medium text-brand-vivid shadow-sm;
+}
+
