@@ -1,0 +1,23 @@
+{
+  "name": "@yololand/db",
+  "version": "0.1.0",
+  "type": "module",
+  "prisma": {
+    "schema": "prisma/schema.prisma"
+  },
+  "scripts": {
+    "build": "tsup src/index.ts --format esm --dts --clean",
+    "migrate": "prisma migrate dev",
+    "studio": "prisma studio",
+    "seed": "tsx src/seed/index.ts"
+  },
+  "dependencies": {
+    "@prisma/client": "5.17.0",
+    "@yololand/config": "workspace:*"
+  },
+  "devDependencies": {
+    "prisma": "5.17.0",
+    "tsup": "8.1.0",
+    "tsx": "4.19.2"
+  }
+}

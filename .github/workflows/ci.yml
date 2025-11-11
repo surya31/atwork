@@ -1,0 +1,31 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v3
+        with:
+          version: 8
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: docker-compose up -d
+      - run: pnpm prisma migrate deploy --schema packages/db/prisma/schema.prisma
+      - run: pnpm db:seed
+        env:
+          DATABASE_URL: postgres://postgres:postgres@localhost:5432/yololand
+      - run: pnpm lint
+      - run: pnpm typecheck
+      - run: pnpm test
+      - run: pnpm --filter web test:e2e
+        env:
+          HOME: ${{ runner.temp }}

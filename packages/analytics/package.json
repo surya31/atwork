@@ -1,0 +1,17 @@
+{
+  "name": "@yololand/analytics",
+  "version": "0.1.0",
+  "type": "module",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "scripts": {
+    "build": "tsup src/index.ts --format esm --dts --clean"
+  },
+  "dependencies": {
+    "posthog-node": "3.0.1",
+    "posthog-js": "1.158.0"
+  },
+  "devDependencies": {
+    "tsup": "8.1.0"
+  }
+}
